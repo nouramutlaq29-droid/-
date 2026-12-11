@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#141414">
   <meta name="description" content="تطبيق شخصي لتحدي الوصول إلى 55 كجم من بداية رجب إلى نهاية رمضان">
   <title>تحدي 55 ❤️</title>
+  <meta name="claude:search" content="تطبيق عربي شخصي لتحدي نزول الوزن تدريجيًا إلى 55 كجم من رجب إلى رمضان. يسجّل فيه المستخدم الوجبات وسعراتها، والوزن بالتاريخ، والماء والخطوات، ويتابع الأهداف الشهرية والرسوم البيانية. تصميم أسود وأصفر وكريمي بخط Tajawal. حاسبة سعرات ومتتبع وزن وقائمة إنجازات يومية.">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +20,7 @@
       <span class="logo" aria-hidden="true">55</span>
       <div>
         <h1>تحدي الوصول إلى 55 <span aria-hidden="true">❤️</span></h1>
-        <p id="today-label" class="sub"></p>
+        <p class="sub"><span id="today-label"></span> <span id="sync" class="sync" aria-live="polite"></span></p>
       </div>
     </div>
     <nav class="tabs" aria-label="الأقسام">
@@ -34,6 +35,12 @@
   <main id="app" tabindex="-1"></main>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="confirm-dlg" class="dlg-wrap" hidden>
+    <div class="dlg" role="alertdialog" aria-modal="true" aria-label="تأكيد">
+      <p></p>
+      <div class="row actions"><button type="button" class="btn danger" data-ok>تأكيد</button><button type="button" class="btn ghost" data-cancel>إلغاء</button></div>
+    </div>
+  </div>
 
   <script src="js/calc.js"></script>
   <script src="js/store.js"></script>

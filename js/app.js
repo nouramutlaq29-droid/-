@@ -513,18 +513,13 @@
         break;
       }
       case 'export': {
-        var blob = new Blob([Store.exportJSON(S)], { type: 'application/json' });
-        var url = URL.createObjectURL(blob), link = document.createElement('a');
-        link.href = url; link.download = 'challenge55-backup-' + today() + '.json';
-        document.body.appendChild(link); link.click(); link.remove();
-        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-        toast('تم تصدير النسخة الاحتياطية');
+        exportBackup();
         break;
       }
       case 'reset':
-        if (confirm('سيتم مسح كل الوجبات والأوزان والسجل نهائيًا. متابعة المسح؟')) {
+        askConfirm('سيتم مسح كل الوجبات والأوزان والسجل نهائيًا. متابعة المسح؟', 'مسح', function () {
           S = WC.defaultState(); commit('تمت إعادة التعيين');
-        }
+        });
         break;
     }
   });
@@ -543,7 +538,7 @@
       r.onload = function () {
         try {
           var data = Store.importJSON(r.result);
-          if (confirm('سيتم استبدال البيانات الحالية بالنسخة المستوردة. متابعة؟')) { S = data; commit('تم الاستيراد بنجاح'); }
+          askConfirm('سيتم استبدال البيانات الحالية بالنسخة المستوردة. متابعة؟', 'استيراد', function () { S = data; commit('تم الاستيراد بنجاح'); });
         } catch (err) { toast('تعذّر قراءة الملف: ' + err.message); }
       };
       r.readAsText(e.target.files[0]);
@@ -652,6 +647,44 @@
 
   // حفظ إضافي عند إغلاق الصفحة
   window.addEventListener('pagehide', function () { Store.save(S); });
+
+  /* ---------------- نافذة تأكيد داخل الصفحة (بدل confirm) ---------------- */
+  function askConfirm(msg, okLabel, onOk) {
+    var dlg = document.getElementById('confirm-dlg');
+    dlg.querySelector('p').textContent = msg;
+    var ok = dlg.querySelector('[data-ok]'), cancel = dlg.querySelector('[data-cancel]');
+    ok.textContent = okLabel;
+    dlg.hidden = false; cancel.focus();
+    function close() { dlg.hidden = true; ok.onclick = cancel.onclick = null; }
+    ok.onclick = function () { close(); onOk(); };
+    cancel.onclick = close;
+  }
+  document.addEventListener('keydown', function (e) {
+    var dlg = document.getElementById('confirm-dlg');
+    if (e.key === 'Escape' && dlg && !dlg.hidden) dlg.querySelector('[data-cancel]').click();
+  });
+
+  /* ---------------- تصدير نسخة احتياطية ---------------- */
+  function exportBackup() {
+    var name = 'challenge55-backup-' + today() + '.json', text = Store.exportJSON(S);
+    var use = window.claude && window.claude.use ? window.claude.use('downloads') : Promise.resolve(null);
+    use.then(function (dl) {
+      if (dl) return dl.save({ filename: name, data: text }).then(function () { toast('تم تصدير النسخة الاحتياطية'); }, function () { toast('لم يتم حفظ الملف'); });
+      var blob = new Blob([text], { type: 'application/json' });
+      var url = URL.createObjectURL(blob), link = document.createElement('a');
+      link.href = url; link.download = name;
+      document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      toast('تم تصدير النسخة الاحتياطية');
+    });
+  }
+
+  /* ---------------- المزامنة السحابية ---------------- */
+  var SYNC = { loading: '⏳ جارٍ تحميل بياناتك…', saving: '☁️ جارٍ الحفظ…', synced: '☁️ محفوظ', slow: '⚠️ الاتصال بطيء — البيانات محفوظة على الجهاز', error: '⚠️ تعذّر الحفظ السحابي — البيانات محفوظة على الجهاز', full: '⚠️ مساحة الحفظ ممتلئة — صدّر نسخة احتياطية' };
+  Store.connect(function () { return S; }, function (remote) { S = remote; render(); }, function (st) {
+    var el = document.getElementById('sync'); if (!el) return;
+    el.textContent = SYNC[st] || ''; el.dataset.state = st;
+  });
 
   render();
 })();
