@@ -1,0 +1,11 @@
+{
+  "name": "challenge-55",
+  "version": "1.0.0",
+  "private": true,
+  "description": "تطبيق شخصي لتحدي الوصول إلى 55 كجم من بداية رجب إلى نهاية رمضان",
+  "scripts": {
+    "start": "python3 -m http.server 8055",
+    "test": "node --test tests/calc.test.js",
+    "test:e2e": "node tests/e2e.js"
+  }
+}
