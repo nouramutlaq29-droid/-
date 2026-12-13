@@ -30,8 +30,12 @@
     s = String(s || '').trim()
       .replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 1632; })
       .replace(/[۰-۹]/g, function (d) { return d.charCodeAt(0) - 1776; })
-      .replace(/[٫,]/g, '.').replace(/\s/g, '');
-    return s === '' ? '' : Number(s);
+      .replace(/[٫,،]/g, '.')
+      .replace(/[^0-9.\-]/g, '');            // يزيل الوحدات والمسافات مثل «كجم» و«kg»
+    if (s === '') return '';
+    var parts = s.split('.');
+    if (parts.length > 2) s = parts.shift() + '.' + parts.join(''); // نقطة عشرية واحدة
+    return Number(s);
   }
   function f2(n) { return Number(n).toFixed(2); }
   function fint(n) { return Math.round(Number(n)).toLocaleString('en'); }
@@ -681,7 +685,19 @@
 
   /* ---------------- المزامنة السحابية ---------------- */
   var SYNC = { loading: '⏳ جارٍ تحميل بياناتك…', saving: '☁️ جارٍ الحفظ…', synced: '☁️ محفوظ', slow: '⚠️ الاتصال بطيء — البيانات محفوظة على الجهاز', error: '⚠️ تعذّر الحفظ السحابي — البيانات محفوظة على الجهاز', full: '⚠️ مساحة الحفظ ممتلئة — صدّر نسخة احتياطية' };
-  Store.connect(function () { return S; }, function (remote) { S = remote; render(); }, function (st) {
+  Store.connect(function () { return S; }, function (merged) {
+    // يحافظ على ما كُتب في الخانات أثناء وصول البيانات حتى لا يضيع إدخال لم يُحفظ بعد
+    var typed = [], focusedName = document.activeElement && document.activeElement.name;
+    main.querySelectorAll('form[id] input[name]:not([type=radio]):not([type=checkbox]):not([type=file])').forEach(function (i) {
+      typed.push({ form: i.form.id, name: i.name, value: i.value });
+    });
+    S = merged; render();
+    typed.forEach(function (t) {
+      var el = document.querySelector('#' + t.form + ' [name="' + t.name + '"]');
+      if (el && el.value !== t.value) el.value = t.value;
+    });
+    if (focusedName) { var f = main.querySelector('form [name="' + focusedName + '"]'); if (f) f.focus(); }
+  }, function (st) {
     var el = document.getElementById('sync'); if (!el) return;
     el.textContent = SYNC[st] || ''; el.dataset.state = st;
   });

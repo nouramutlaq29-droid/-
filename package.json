@@ -6,6 +6,6 @@
   "scripts": {
     "start": "python3 -m http.server 8055",
     "test": "node --test tests/calc.test.js",
-    "test:e2e": "node tests/e2e.js && node tests/sync.e2e.js"
+    "test:e2e": "node tests/e2e.js && node tests/sync.e2e.js && node tests/weight-sync.e2e.js"
   }
 }
