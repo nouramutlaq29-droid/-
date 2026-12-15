@@ -10,7 +10,7 @@ E = html.escape
 REV = sorted(f for f in glob.glob('assets/reviews/*') if f.lower().endswith(('.png', '.jpg', '.jpeg', '.webp')))
 NREV = len(REV) if REV else 3
 PER = 1.9 if NREV <= 3 else 1.6 if NREV == 4 else 1.4
-CONTACT = os.environ.get('CONTACT', '')           # contact line for the closing card (handle / WhatsApp)
+CONTACT = os.environ.get('CONTACT', '0590458463')           # contact line for the closing card (handle / WhatsApp)
 T1, T2, T3, T4 = 0.0, 3.4, 7.2, 12.6
 T5 = round(T4 + .5 + PER * NREV + .3, 2)           # closing card starts
 T6 = T5
