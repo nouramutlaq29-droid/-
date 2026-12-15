@@ -90,17 +90,19 @@ def page_letter():
 
 # ---------------------------------------------------------------- scenes
 scenes, sid_i = [], 0
-def scene(t0, t1, kind, inner, fade=True, z=None):
+def scene(t0, t1, kind, inner, fade=True, z=None, photo=None):
     global sid_i
     sid = f's{sid_i}'; sid_i += 1
     z = z if z is not None else 10 + sid_i
     cls = 'dk' if kind == 'dark' else 'pp' if kind == 'paper' else 'pa'
-    scenes.append(f'<div id="{sid}" class="clip {cls}" data-start="{t0:.2f}" data-duration="{t1 - t0:.2f}" style="z-index:{z}"><div class="bg"></div><div class="stage"><div class="drift" id="{sid}-dr">{inner}</div></div></div>')
+    ph = f'<div class="ph" id="{sid}-ph" style="background-image:url(assets/photos/{photo[0]})"></div><div class="shade" style="background:{photo[1]}"></div>' if photo else ''
+    scenes.append(f'<div id="{sid}" class="clip {cls}" data-start="{t0:.2f}" data-duration="{t1 - t0:.2f}" style="z-index:{z}"><div class="bg">{ph}</div><div class="stage"><div class="drift" id="{sid}-dr">{inner}</div></div></div>')
     if fade and t0 > 0:
         X(f'tl.fromTo("#{sid} .stage",{{opacity:0,scale:.975}},{{opacity:1,scale:1,duration:.6,ease:"power2.out",immediateRender:false}},{t0:.3f});')
         X(f'tl.fromTo("#{sid} .bg",{{opacity:0}},{{opacity:1,duration:.6,ease:"power1.out",immediateRender:false}},{t0:.3f});')
         X(f'tl.set("#{sid} .stage,#{sid} .bg",{{opacity:0}},0);')
     X(f'tl.fromTo("#{sid}-dr",{{scale:1,y:0}},{{scale:1.055,y:-22,duration:{t1 - t0:.2f},ease:"none",immediateRender:false}},{t0:.3f});')
+    if photo: X(f'tl.fromTo("#{sid}-ph",{{scale:1.12,xPercent:0}},{{scale:1.0,xPercent:-2,duration:{t1 - t0:.2f},ease:"none",immediateRender:false}},{t0:.3f});')
     return sid
 
 HUD = []     # (time, color) changes of the little top wordmark
@@ -111,7 +113,7 @@ inner = f'''<div class="blk" style="top:470px">{lines(s + 'a', [('عام جدي�
 <div class="yr ltr" id="{s}-yr" style="top:640px">202<span class="dg"><b class="a">6</b><b class="b">7</b></span></div>
 <i class="hair" id="{s}-h" style="top:1110px;left:460px;width:160px"></i>
 <div class="blk" style="top:1160px">{lines(s + 'b', [('وخطط توظيف *جديدة*', 'mid300')])}</div>'''
-scene(T1, T2, 'dark', inner, fade=False)
+scene(T1, T2, 'dark', inner, fade=False, photo=('desk3.jpg','linear-gradient(180deg,rgba(11,11,10,.80),rgba(11,11,10,.88))'))
 rev('#s0a', .35, 1.0); S(.4, 'paper.wav', -26)
 fm('#s0-yr', 'opacity:0,y:40', 'opacity:1,y:0', .9, 1.0, 'power3.out')
 X('tl.fromTo("#s0-yr .a",{yPercent:0},{yPercent:-105,duration:.7,ease:"power3.inOut",immediateRender:false},2.0);')
@@ -130,7 +132,7 @@ inner = f'''<div class="blk" style="top:560px">
 {lines(s + 'c', [('سيرتك الذاتية', 'bold128')])}
 {lines(s + 'd', [('*جاهزة؟*', 'bold210')])}</div>
 <i class="hair" id="{s}-h" style="top:1290px;left:480px;width:120px"></i>'''
-scene(T2, T3, 'paper', inner)
+scene(T2, T3, 'paper', inner, photo=('desk1.jpg','linear-gradient(180deg,rgba(236,229,216,.80),rgba(228,220,205,.86))'))
 t = T2
 rev('#s1a', t + .55); rev('#s1b', t + 1.5); rev('#s1c', t + 2.1); rev('#s1d', t + 3.0, 1.1)
 S(t + 3.05, 'tick.wav', -20)

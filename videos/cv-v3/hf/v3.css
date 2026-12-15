@@ -87,3 +87,6 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#111110; }
 .wmk .gd { background:#B08D57; width:.17em; height:.17em; margin:0 .08em 0 -.02em; }
 .tag { position:absolute; left:0; right:0; top:940px; text-align:center; font:400 30px "BMono",monospace; letter-spacing:.32em; color:#8C877D; min-height:44px; }
 .ul { position:absolute; left:290px; width:500px; top:1328px; height:3px; background:#B08D57; display:block; }
+
+.ph{position:absolute;inset:-4%;background-size:cover;background-position:center;filter:grayscale(.55) contrast(1.05)}
+.shade{position:absolute;inset:0}
