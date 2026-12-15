@@ -181,3 +181,4 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#111110; }
 #vig{display:none}
 #grain{opacity:.05}
 #s3c .hd1{font-size:58px;white-space:nowrap}
+.rvm img{max-width:780px;max-height:430px}

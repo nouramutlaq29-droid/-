@@ -199,7 +199,7 @@ tr = T4 - .1
 hl_out('s2b', tr - .3); X(f'tl.to("#{s}-p1",{{opacity:0,y:20,duration:.35}},{tr - .3:.3f});')
 X(f'tl.to("#{s}-vw",{{opacity:0,duration:.35}},{tr:.3f});')
 X(f'tl.to("#{s}-chat",{{opacity:1,duration:.45}},{tr + .05:.3f});')
-X(f'tl.to("{rig}",{{scale:1.1,y:0,duration:1.1,ease:"power2.inOut"}},{tr - .2:.3f});')
+X(f'tl.to("{rig}",{{scale:1.2,y:-10,duration:1.1,ease:"power2.inOut"}},{tr - .2:.3f});')
 X(f'tl.set("#{s}c",{{opacity:1}},{tr + .3:.3f});'); hl_in('s2c', tr + .35, .9); S(tr + .4, 'tick.wav', -22)
 for i in range(NREV):
     ti = T4 + .5 + i * PER
