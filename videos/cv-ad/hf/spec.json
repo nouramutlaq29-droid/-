@@ -27,11 +27,6 @@
   {"id": "letter", "step": 4, "theme": "dark", "hold": 0.4, "say": "وخطاب *تعريفي* | يقنع من أول سطر",
    "scene": {"kind": "letter", "title": "خطاب تعريفي", "drop": 3}},
 
-  {"id": "all", "theme": "light", "hold": 0.4, "say": "ملفك المهني | *كامل* | في مكان واحد",
-   "scene": {"kind": "folder", "label": "ملفك", "fold": 0, "drop": 3,
-             "items": [{"ic": "✓", "tx": "سيرة ATS", "at": 0}, {"ic": "ع", "tx": "عربي EN", "at": 1},
-                       {"ic": "in", "tx": "لينكدإن", "at": 2}, {"ic": "✉", "tx": "خطاب", "at": 2}]}},
-
   {"id": "brand", "theme": "light", "hold": 0.5, "say": "وظيفتك الجاية | تبدأ مع *NA·RESUME~2*",
    "scene": {"kind": "brand", "at": 3}},
 
