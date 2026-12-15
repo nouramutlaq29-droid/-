@@ -8,7 +8,7 @@
  "music": true,
  "music_seed": 11,
  "beats": [
-  {"id": "hook", "cap": false, "hold": 0.4, "say": "سيرتك تنرفض قبل ما تنقرى",
+  {"id": "hook", "cap": false, "hold": 0.4, "say": "سيرتك الذاتية تنرفض قبل ما تنقرى",
    "scene": {"kind": "cover", "t1": "سيرتك الذاتية", "t2": "تنرفض آلياً؟", "app": "NA·RESUME",
              "tags": ["ATS", "لينكدإن", "عربي/EN", "خطابات"], "pulse": 2}},
 
@@ -28,7 +28,7 @@
    "scene": {"kind": "letter", "title": "خطاب تعريفي", "drop": 3}},
 
   {"id": "brand", "theme": "light", "hold": 0.5, "say": "وظيفتك الجاية | تبدأ مع *NA·RESUME~2*",
-   "scene": {"kind": "brand", "at": 3}},
+   "scene": {"kind": "brand", "at": 0}},
 
   {"id": "cta", "theme": "dark", "hold": 1.2, "say": "اكتب *سيرة* | أو راسلنا خاص",
    "scene": {"kind": "cta", "mode": "comment", "keyword": "سيرة", "at": 1, "fill": 2}}
