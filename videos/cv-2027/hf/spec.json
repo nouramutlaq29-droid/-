@@ -1,0 +1,36 @@
+{
+ "_note": "إعلان 2027: عام جديد ← خلق الحاجة ← الخدمة ← آراء العملاء الحقيقية ← الختام",
+ "name": "cv-2027-ad",
+ "handle": "",
+ "font": "Alexandria",
+ "palette": {"acc": "#B08D57", "sat": 0.45},
+ "pace": 2.0,
+ "music": true,
+ "music_seed": 5,
+ "tail": 2.6,
+ "beats": [
+  {"id": "year", "theme": "dark", "hold": 0.9, "say": "عام جديد | وخطط توظيف *جديدة*!",
+   "scene": {"kind": "year", "img": "assets/img/office.jpg", "at": 1}},
+
+  {"id": "jobs", "theme": "dark", "hold": 1.0, "say": "الشركات تستعد لعام جديد | وأنت.. هل *سيرتك* *الذاتية* | جاهزة؟",
+   "scene": {"kind": "jobs", "img": "assets/img/jobs.jpg",
+             "items": [["مدير مشاريع", "شركة رائدة · الرياض"], ["محلل بيانات", "شركة رائدة · جدة"], ["أخصائي موارد بشرية", "شركة رائدة · الدمام"], ["مهندس مبيعات", "شركة رائدة · الرياض"]]}},
+
+  {"id": "service", "theme": "light", "hold": 1.8, "say": "خلّ سيرتك الذاتية | تعكس *خبراتك* | وطموحك",
+   "scene": {"kind": "features",
+             "items": ["تصميم <span class=ltr>CV</span> احترافي", "متوافقة مع <span class=ltr>ATS</span>", "عربي وإنجليزي", "خطاب تعريفي <span class=ltr>Cover Letter</span>"],
+             "at": [0, 1, 3, 4]}},
+
+  {"id": "reviews", "theme": "dark", "hold": 2.2, "say": "وهذي | آراء *عملائنا* | بكلامهم",
+   "scene": {"kind": "reviews", "imgs": [], "slots": 3}},
+
+  {"id": "step", "theme": "light", "hold": 0.8, "say": "خطوتك المهنية القادمة | تبدأ من *سيرتك الذاتية*",
+   "scene": {"kind": "hero", "word": "سيرتك الذاتية", "size": 128, "y": 700, "gap": 40, "at": 5, "fill": 5, "beam": true}},
+
+  {"id": "y27", "theme": "dark", "hold": 0.9, "say": "ابدأ *2027* | باستعداد مختلف",
+   "scene": {"kind": "hero", "word": "2027", "size": 330, "y": 660, "gap": 40, "at": 1, "fill": 1, "beam": true}},
+
+  {"id": "cta", "theme": "light", "hold": 3.6, "say": "اطلب *سيرتك الذاتية* | الآن",
+   "scene": {"kind": "brand27", "at": 0, "btn": "اطلب سيرتك الذاتية الآن"}}
+ ]
+}

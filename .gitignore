@@ -2,3 +2,4 @@ test-results/
 node_modules/
 videos/*/work/
 videos/*/hf/.hyperframes/
+videos/*/hf/index.html
