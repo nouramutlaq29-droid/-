@@ -3,13 +3,13 @@
  "name": "cv-services-ad",
  "handle": "",
  "font": "Alexandria",
- "palette": {"acc": "#2563EB"},
+ "palette": {"acc": "#B08D57", "sat": 0.45},
  "pace": 2.6,
  "music": true,
  "music_seed": 11,
  "beats": [
   {"id": "hook", "cap": false, "hold": 0.4, "say": "سيرتك تنرفض قبل ما تنقرى",
-   "scene": {"kind": "cover", "t1": "سيرتك الذاتية", "t2": "تنرفض آلياً؟", "app": "ATS Scan",
+   "scene": {"kind": "cover", "t1": "سيرتك الذاتية", "t2": "تنرفض آلياً؟", "app": "NA·RESUME",
              "tags": ["ATS", "لينكدإن", "عربي/EN", "خطابات"], "pulse": 2}},
 
   {"id": "reject", "theme": "dark", "hold": 0.4, "say": "أنظمة *ATS* | تفرز سيرتك | قبل أي موظف",
@@ -32,10 +32,10 @@
              "items": [{"ic": "✓", "tx": "سيرة ATS", "at": 0}, {"ic": "ع", "tx": "عربي EN", "at": 1},
                        {"ic": "in", "tx": "لينكدإن", "at": 2}, {"ic": "✉", "tx": "خطاب", "at": 2}]}},
 
-  {"id": "next", "theme": "dark", "hold": 0.4, "say": "وظيفتك الجاية | تبدأ *من* *هنا*",
-   "scene": {"kind": "hero", "kicker": "وظيفتك الجاية", "word": "تبدأ هنا", "size": 210, "y": 600, "gap": 150, "kat": 0, "at": 2, "fill": 3, "beam": true}},
+  {"id": "brand", "theme": "light", "hold": 0.5, "say": "وظيفتك الجاية | تبدأ مع *NA·RESUME~2*",
+   "scene": {"kind": "brand", "at": 3}},
 
-  {"id": "cta", "theme": "dark", "hold": 1.4, "say": "اكتب *سيرة* | أو راسلنا خاص",
+  {"id": "cta", "theme": "dark", "hold": 1.2, "say": "اكتب *سيرة* | أو راسلنا خاص",
    "scene": {"kind": "cta", "mode": "comment", "keyword": "سيرة", "at": 1, "fill": 2}}
  ]
 }

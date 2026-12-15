@@ -396,7 +396,7 @@ for n, (ch, dk) in enumerate(items):
     st = max(0, ch[0][2] - .08)
     en = items[n + 1][0][0][2] - .08 if n + 1 < len(items) else DUR
     en = min(en, ch[-1][3] + .7)
-    sp = ''.join(f'<span class="cw{" k" if acc else ""}{" ltr" if w.isascii() else ""}" id="cw{n}_{k}">{E(w)}</span> ' for k, (w, acc, a_, b_) in enumerate(ch))
+    sp = ''.join(f'<span class="cw{" k" if acc else ""}{" ltr" if w.replace("·", "").isascii() else ""}" id="cw{n}_{k}">{E(w)}</span> ' for k, (w, acc, a_, b_) in enumerate(ch))
     caps.append(f'<div class="cap clip{" dk" if dk else ""}" id="cap{n}" data-start="{st:.2f}" data-duration="{en - st:.2f}"><div class="capin" id="ci{n}">{sp}</div></div>')
     X(f'tl.fromTo("#ci{n}",{{opacity:0,y:16,filter:"blur(6px)"}},{{opacity:1,y:0,filter:"blur(0px)",duration:.16,ease:"power3.out",immediateRender:false}},{st:.3f});')
     for k, (w, acc, a_, b_) in enumerate(ch):
@@ -409,6 +409,7 @@ js.insert(0, f'tl.fromTo("#glowL",{{x:-120,y:0}},{{x:140,y:-80,duration:{DUR},ea
 FONT = SPEC.get('font', 'Alexandria')
 FONTS = {'Alexandria': 'Alexandria.ttf', 'Cairo': 'Cairo.ttf'}
 FONTCSS = f'@font-face {{ font-family:"Main"; src:url("assets/fonts/{FONTS.get(FONT, "Alexandria.ttf")}"); font-weight:100 1000; }}'
+FONTCSS += '@font-face { font-family:"Brand"; src:url("assets/fonts/Inter-Bold.otf"); font-weight:700; } @font-face { font-family:"Brand"; src:url("assets/fonts/Inter-SemiBold.otf"); font-weight:600; } @font-face { font-family:"BMono"; src:url("assets/fonts/JetBrainsMono-400.woff2"); font-weight:400; }'
 page = f'''<!doctype html>
 <html lang="ar" dir="rtl" data-resolution="portrait">
 <head>

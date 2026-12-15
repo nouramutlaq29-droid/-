@@ -127,3 +127,46 @@ def k_letter(sid, a, b, p, W, dark):
 <div class="evb" id="{sid}-ev"><div class="ebk"></div>
 <div class="ltr2" id="{sid}-lt"><b>{E(p.get("title", "خطاب تعريفي"))}</b>{lines}<i class="sig"></i></div>
 <div class="efr"></div><div class="efl" id="{sid}-fl"></div><div class="seal" id="{sid}-se">{CHECK}</div></div></div>'''
+
+# ===================== NA·RESUME brand layer =====================
+# The logo: a black square with a white "N", the wordmark NA·RESUME (gold dot), the tagline CV & LINKEDIN STUDIO in mono.
+def appic(cls='appic', sid=''):          # replaces the engine's generic spark icon with the brand mark
+    return f'<div class="{cls} bmark"{f" id={sid}" if sid else ""}><span>N</span></div>'
+
+WORD = 'NA·RESUME'
+
+def wordmark(sid, size=96):
+    letters = ''.join(f'<span class="wl" id="{sid}-wl{i}">{"<i class=gd></i>" if ch == "·" else E(ch)}</span>' for i, ch in enumerate(WORD))
+    return f'<div class="wmk ltr" style="font-size:{size}px">{letters}</div>'
+
+def k_brand(sid, a, b, p, W, dark):
+    """Logo reveal: gold outline draws the square → fills black → N rises → wordmark letters → gold dot → tagline types"""
+    t0 = a + .15
+    X(f'tl.set("#{sid}-ol",{{strokeDasharray:1200,strokeDashoffset:1200}},0);')
+    X(f'tl.to("#{sid}-ol",{{strokeDashoffset:0,duration:.55,ease:"power2.inOut"}},{t0:.3f});')
+    inn(f'#{sid}-sq', t0 + .45, .35, 'opacity:0,scale:.9', 'opacity:1,scale:1', 'power3.out')
+    inn(f'#{sid}-n', t0 + .7, .4, 'opacity:0,y:40,filter:"blur(10px)"', 'opacity:1,y:0,filter:"blur(0px)"', 'expo.out')
+    S(t0 + .45, 'place.wav', -18)
+    tw = max(t0 + 1.0, W(p.get('at', 0)) - .1)
+    for i, ch in enumerate(WORD):
+        if ch == '·':
+            inn(f'#{sid}-wl{i}', tw + .55, .3, 'opacity:0,scale:0', 'opacity:1,scale:1', 'back.out(3)')
+        else:
+            inn(f'#{sid}-wl{i}', tw + i * .05, .3, 'opacity:0,y:24,filter:"blur(8px)"', 'opacity:1,y:0,filter:"blur(0px)"', 'power3.out')
+    S(tw + .55, 'ding.wav', -16)
+    tag = 'CV & LINKEDIN STUDIO'; tt = tw + .75
+    X(f'const {sid}G={json.dumps(tag)};const {sid}Q={{v:0}};tl.fromTo({sid}Q,{{v:0}},{{v:{len(tag)},duration:.7,ease:"none",immediateRender:false,onUpdate:()=>{{document.getElementById("{sid}-tg").textContent={sid}G.slice(0,Math.round({sid}Q.v))}}}},{tt:.3f});')
+    S(tt, 'typing.wav', -24)
+    X(f'tl.fromTo("#{sid}-lk",{{scale:1}},{{scale:1.04,duration:{b - a:.2f},ease:"sine.inOut",immediateRender:false}},{a:.3f});')
+    return f'''<div class="stg"><div class="blk" id="{sid}-lk">
+<svg class="sqo" viewBox="0 0 300 300"><rect id="{sid}-ol" x="2" y="2" width="296" height="296" fill="none" stroke="hsl(37,34%,52%)" stroke-width="4"/></svg>
+<div class="bsq" id="{sid}-sq"><span id="{sid}-n">N</span></div>
+<div class="bwm">{wordmark(sid)}</div><div class="btg ltr"><span id="{sid}-tg"></span></div></div></div>'''
+
+_k_cta_engine = k_cta
+def k_cta(sid, a, b, p, W, dark):          # engine CTA + a small brand lockup underneath
+    h = _k_cta_engine(sid, a, b, p, W, dark)
+    tf = W(p.get('fill', 2)) + .35
+    inn(f'#{sid}-ml', tf, .4, 'opacity:0,y:30,filter:"blur(8px)"', 'opacity:1,y:0,filter:"blur(0px)"')
+    lock = f'<div class="mini" id="{sid}-ml"><div class="bmark"><span>N</span></div><div><div class="wmk ltr">NA<i class=gd></i>RESUME</div><small class="ltr">CV &amp; LINKEDIN STUDIO</small></div></div>'
+    return h[:-len('</div>')] + lock + '</div>'
