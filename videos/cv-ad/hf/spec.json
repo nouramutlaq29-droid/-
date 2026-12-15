@@ -1,0 +1,41 @@
+{
+ "_note": "إعلان خدمات السير الذاتية — هوك صدمة (رفض ATS) ← الحل بأربع خدمات ← ملف كامل ← CTA",
+ "name": "cv-services-ad",
+ "handle": "",
+ "font": "Alexandria",
+ "palette": {"acc": "#2563EB"},
+ "pace": 2.6,
+ "music": true,
+ "music_seed": 11,
+ "beats": [
+  {"id": "hook", "cap": false, "hold": 0.4, "say": "سيرتك تنرفض قبل ما تنقرى",
+   "scene": {"kind": "cover", "t1": "سيرتك الذاتية", "t2": "تنرفض آلياً؟", "app": "ATS Scan",
+             "tags": ["ATS", "لينكدإن", "عربي/EN", "خطابات"], "pulse": 2}},
+
+  {"id": "reject", "theme": "dark", "hold": 0.4, "say": "أنظمة *ATS* | تفرز سيرتك | قبل أي موظف",
+   "scene": {"kind": "ats", "mode": "fail", "at": 5}},
+
+  {"id": "ats", "step": 1, "theme": "light", "hold": 0.4, "say": "نصمم سيرتك | *متوافقة* مع ATS",
+   "scene": {"kind": "cvbuild", "at": 2}},
+
+  {"id": "lang", "step": 2, "theme": "dark", "hold": 0.4, "say": "بالعربي | *والإنجليزي* | بنفس الاحترافية",
+   "scene": {"kind": "flip", "at": 1}},
+
+  {"id": "linkedin", "step": 3, "theme": "light", "hold": 0.4, "say": "ونرتب حسابك | في *LinkedIn~2* | يجذب الشركات",
+   "scene": {"kind": "profile", "headline": "Project Manager | PMP | Agile", "at": 5}},
+
+  {"id": "letter", "step": 4, "theme": "dark", "hold": 0.4, "say": "وخطاب *تعريفي* | يقنع من أول سطر",
+   "scene": {"kind": "letter", "title": "خطاب تعريفي", "drop": 3}},
+
+  {"id": "all", "theme": "light", "hold": 0.4, "say": "ملفك المهني | *كامل* | في مكان واحد",
+   "scene": {"kind": "folder", "label": "ملفك", "fold": 0, "drop": 3,
+             "items": [{"ic": "✓", "tx": "سيرة ATS", "at": 0}, {"ic": "ع", "tx": "عربي EN", "at": 1},
+                       {"ic": "in", "tx": "لينكدإن", "at": 2}, {"ic": "✉", "tx": "خطاب", "at": 2}]}},
+
+  {"id": "next", "theme": "dark", "hold": 0.4, "say": "وظيفتك الجاية | تبدأ *من* *هنا*",
+   "scene": {"kind": "hero", "kicker": "وظيفتك الجاية", "word": "تبدأ هنا", "size": 210, "y": 600, "gap": 150, "kat": 0, "at": 2, "fill": 3, "beam": true}},
+
+  {"id": "cta", "theme": "dark", "hold": 1.4, "say": "اكتب *سيرة* | أو راسلنا خاص",
+   "scene": {"kind": "cta", "mode": "comment", "keyword": "سيرة", "at": 1, "fill": 2}}
+ ]
+}
