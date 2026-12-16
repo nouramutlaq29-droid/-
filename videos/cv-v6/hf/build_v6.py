@@ -141,13 +141,13 @@ cards = ''
 for i in range(NREV):
     body = f'<img src="{REV[i]}" alt=""/>' if REV else f'<div class="rvph ltr"><span>REVIEW 0{i + 1}</span></div>'
     cards += f'<div class="rvm" id="{s}-r{i}">{body}</div>'
-inner = f"""{hl(s + 'a', ['خبرتك تستحق', 'سيرة ذاتية *تبرزها*'])}{hl(s + 'c', ['آراء *عميلاتي*'])}
+inner = f"""{hl(s + 'a', ['خبرتك تستحق', 'سيرة ذاتية *تبرزها*'])}{hl(s + 'c', ['آراء *عملائنا*'])}
 <div class="persp"><div class="rig" id="{s}-rig">
  <div class="lid"><div class="scr" id="{s}-scr">
    <div class="vw" id="{s}-vw"><div class="tb"><i></i><i></i><i></i><span class="ltr">CV.pdf</span></div>
      <div class="pgv" id="{s}-pa"><div class="pgi" id="{s}-pai">{page_ar()}</div></div>
      <div class="pgv" id="{s}-pe"><div class="pgi" id="{s}-pei">{page_en()}</div></div></div>
-   <div class="chat" id="{s}-chat"><div class="ch"><span class="av">N</span><div><b class="ltr">NA·RESUME</b><small>آراء العميلات</small></div><em class="ltr" id="{s}-c"></em></div><div class="cb">{cards}</div></div>
+   <div class="chat" id="{s}-chat"><div class="ch"><span class="av">N</span><div><b class="ltr">NA·RESUME</b><small>آراء العملاء</small></div><em class="ltr" id="{s}-c"></em></div><div class="cb">{cards}</div></div>
  </div></div>
  <div class="base"></div></div></div>
 {pill(s + '-p1', 'تنسيق متوافق مع <b class="ltr">ATS</b>')}"""
@@ -176,7 +176,7 @@ X(f'tl.set("#{s}c",{{opacity:1}},{tr + .1:.3f});'); hl_in('s1c', tr + .15, .7); 
 for i in range(NREV):
     ti = T4 + .5 + i * PER
     fm(f'#{s}-r{i}', 'opacity:0,y:90,scale:.96', 'opacity:1,y:0,scale:1', ti, .6, 'expo.out'); S(ti + .05, 'paper.wav', -26)
-    if i + 1 < NREV: X(f'tl.to("#{s}-r{i}",{{opacity:0,y:-50,duration:.3,ease:"power2.in"}},{ti + PER - .3:.3f});')
+    if i + 1 < NREV: X(f'tl.to("#{s}-r{i}",{{opacity:0,y:-50,duration:.2,ease:"power2.in"}},{ti + PER - .15:.3f});')
     X(f'tl.set("#{s}-c",{{textContent:"0{i + 1} / 0{NREV}"}},{ti:.3f});')
     X(f'tl.fromTo("#{s}-r{i} > *",{{scale:1}},{{scale:1.03,duration:{PER:.2f},ease:"none",immediateRender:false}},{ti:.3f});')
 X(f'tl.to("#{s}-r{NREV - 1}",{{opacity:0,duration:.3}},{T5 - .3:.3f});')
