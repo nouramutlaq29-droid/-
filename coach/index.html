@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مدربتي رحلة إتقان القيادة</title>
+<meta name="claude:search" content="تطبيق عربي داكن لمتابعة تعلم قيادة السيارة الأوتوماتيك لمبتدئة خلال 30 يوماً. يعرض حصة اليوم وخطة تدريب وتقويماً وسجلاً للحصص ولوحة مهارات ومدربة ذكية تقترح التدريب التالي. تُحفظ البيانات محلياً في المتصفح.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home"><span class="brand-mark">م</span><span>مدربتي</span></a>
+  <a class="icon-btn" href="#more" aria-label="الإعدادات والنسخ الاحتياطي" id="gear"></a>
+</header>
+<main id="view" tabindex="-1"></main>
+<div id="activebar" class="activebar" hidden></div>
+<nav class="tabs" id="tabs" aria-label="التنقل الرئيسي"></nav>
+<div id="modal" class="modal" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
