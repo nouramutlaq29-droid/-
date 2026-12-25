@@ -40,8 +40,8 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#F2F0EE; }
 .avw { position:absolute; right:52px; top:122px; width:220px; height:220px; border-radius:50%; overflow:hidden; border:7px solid #fff; background:#d9d6cf; box-shadow:0 8px 24px rgba(22,22,20,.15); }
 .avw img { width:100%; height:100%; object-fit:cover; object-position:50% 12%; display:block; }
 .avw.af { border-color:#fff; box-shadow:0 0 0 3px #B08D57, 0 10px 28px rgba(22,22,20,.22); }
-.avw.af img { filter:brightness(1.04) contrast(1.03) saturate(1.02); }
-.avw.bf img { filter:grayscale(.9) brightness(.62) contrast(.78) blur(1.4px); transform:scale(1.55); object-position:50% 38%; }
+.avw.af img { filter:brightness(1.04) contrast(1.03) saturate(1.02) blur(20px); transform:scale(1.3); }
+.avw.bf img { filter:grayscale(.9) brightness(.62) contrast(.78) blur(20px); transform:scale(1.55); object-position:50% 38%; }
 .nm { position:absolute; right:52px; left:52px; top:28px; font:700 54px "Brand",sans-serif; line-height:1.3; direction:ltr; text-align:right; letter-spacing:-.01em; }
 .hd2 { position:absolute; right:52px; left:52px; top:100px; font:500 31px/1.45 "Main","Brand",sans-serif; color:#2b2924; }
 .hd2.bf { color:#6d695f; }
