@@ -1,0 +1,58 @@
+{
+  "name": "Fahad Abdulaziz Al-Shammari",
+  "short": "Fahad Al-Shammari",
+  "region": "Riyadh Region",
+  "before": {
+    "headline_ar": "مسوق في مجموعة نجد للتجزئة",
+    "company_ar": "مجموعة نجد للتجزئة",
+    "exp": {"title": "مسوق", "company": "مجموعة نجد للتجزئة · Full-time", "dates": "Jan 2023 - Present · 3 yrs 11 mos", "loc": "Riyadh, Riyadh, Saudi Arabia · On-site"}
+  },
+  "after": {
+    "headline_ar": "متخصص تسويق رقمي | إدارة الحملات الإعلانية وتحسين محركات البحث وخطط النمو",
+    "headline_en": "Digital Marketing Manager | Performance Marketing & SEO | Google Ads Certified",
+    "company_line": "Najd Retail Group · King Saud University (KSU)",
+    "about_ar": "متخصص في التسويق الرقمي بخبرة 10 سنوات في إدارة الحملات الإعلانية وتحسين محركات البحث وبناء خطط النمو لعلامات تجارية في قطاعي التجزئة والاتصالات في المملكة. أقود فرق التسويق وأربط قرارات الإعلان ببيانات الأداء. حاصل على شهادات Google Ads وHubSpot.",
+    "about_en": "Digital marketing professional with 10 years of experience in performance marketing, SEO and campaign management for retail and telecom brands in Saudi Arabia. I lead marketing teams and connect advertising decisions to performance data. Google Ads and HubSpot certified.",
+    "exp": [
+      {"title": "Digital Marketing Manager", "company": "Najd Retail Group · Full-time", "company_ar": "مجموعة نجد للتجزئة", "dates": "Jan 2023 - Present · 3 yrs 11 mos", "loc": "Riyadh, Saudi Arabia · On-site", "color": "#0F3C5F", "mono": "N",
+       "en": ["Lead paid media, SEO and email strategy across the group's online store and 12 branches.", "Manage a team of 5 specialists and the annual digital budget with monthly performance reports.", "Launch seasonal campaigns for Ramadan, Founding Day and National Day."],
+       "ar": ["قيادة استراتيجية الإعلانات المدفوعة وتحسين محركات البحث والبريد الإلكتروني للمتجر الإلكتروني و12 فرعاً.", "إدارة فريق من 5 مختصين وميزانية رقمية سنوية مع تقارير أداء شهرية.", "إطلاق الحملات الموسمية لرمضان ويوم التأسيس واليوم الوطني."], "title_ar": "مدير تسويق رقمي", "d_en": "01/2023 - Present", "d_ar": "01/2023 - الآن"},
+      {"title": "Senior Marketing Specialist", "company": "Al Rowad Electronics · Full-time", "company_ar": "شركة الرواد للإلكترونيات", "dates": "Mar 2020 - Dec 2022 · 2 yrs 10 mos", "loc": "Riyadh, Saudi Arabia · On-site", "color": "#8A5A1F", "mono": "R",
+       "en": ["Planned and ran Google Ads and Meta campaigns for consumer electronics categories.", "Improved landing pages and product content to support organic search visibility.", "Coordinated with sales and e-commerce teams on promotions and weekly reports."],
+       "ar": ["تخطيط وتنفيذ حملات Google Ads وMeta لفئات الإلكترونيات الاستهلاكية.", "تحسين صفحات الهبوط ومحتوى المنتجات لدعم الظهور في نتائج البحث.", "التنسيق مع فرق المبيعات والتجارة الإلكترونية في العروض والتقارير الأسبوعية."], "title_ar": "أخصائي تسويق أول", "d_en": "03/2020 - 12/2022", "d_ar": "03/2020 - 12/2022"},
+      {"title": "Marketing Specialist", "company": "Tamkeen Advertising Agency · Full-time", "company_ar": "وكالة تمكين للدعاية والإعلان", "dates": "Jul 2018 - Feb 2020 · 1 yr 8 mos", "loc": "Riyadh, Saudi Arabia · On-site", "color": "#2F6B4F", "mono": "T",
+       "en": ["Developed content calendars and campaign plans for clients in retail and real estate.", "Prepared client reports and presentations on campaign performance."],
+       "ar": ["إعداد تقاويم المحتوى وخطط الحملات لعملاء في قطاعي التجزئة والعقار.", "إعداد تقارير وعروض أداء الحملات للعملاء."], "title_ar": "أخصائي تسويق", "d_en": "07/2018 - 02/2020", "d_ar": "07/2018 - 02/2020"},
+      {"title": "Social Media Specialist", "company": "Bayan Telecom · Full-time", "company_ar": "شركة بيان للاتصالات", "dates": "Sep 2017 - Jun 2018 · 10 mos", "loc": "Riyadh, Saudi Arabia · On-site", "color": "#6A2E5B", "mono": "B",
+       "en": ["Managed daily publishing and customer replies across the brand's social channels.", "Produced monthly engagement reports for the marketing manager."],
+       "ar": ["إدارة النشر اليومي والرد على العملاء في حسابات العلامة على مواقع التواصل.", "إعداد تقارير التفاعل الشهرية لمدير التسويق."], "title_ar": "أخصائي وسائل التواصل الاجتماعي", "d_en": "09/2017 - 06/2018", "d_ar": "09/2017 - 06/2018"},
+      {"title": "Marketing Coordinator", "company": "Al Nokhba Trading · Full-time", "company_ar": "شركة النخبة التجارية", "dates": "Jun 2016 - Aug 2017 · 1 yr 3 mos", "loc": "Jeddah, Saudi Arabia · On-site", "color": "#245B8E", "mono": "N",
+       "en": ["Supported product launches, exhibitions and printed and digital materials.", "Maintained the customer database and coordinated with suppliers."],
+       "ar": ["دعم إطلاق المنتجات والمعارض والمواد المطبوعة والرقمية.", "تحديث قاعدة بيانات العملاء والتنسيق مع الموردين."], "title_ar": "منسق تسويق", "d_en": "06/2016 - 08/2017", "d_ar": "06/2016 - 08/2017"},
+      {"title": "Marketing Intern", "company": "Mawrid Consulting · Internship", "company_ar": "مورد للاستشارات", "dates": "Jun 2015 - Aug 2015 · 3 mos", "loc": "Riyadh, Saudi Arabia · On-site", "color": "#7A2A2A", "mono": "M",
+       "en": ["Assisted with market research and competitor analysis for consulting proposals."],
+       "ar": ["المساعدة في أبحاث السوق وتحليل المنافسين لعروض الاستشارات."], "title_ar": "متدرب تسويق", "d_en": "06/2015 - 08/2015", "d_ar": "06/2015 - 08/2015"}
+    ],
+    "edu": {"school": "King Saud University", "school_ar": "جامعة الملك سعود", "degree": "Bachelor of Business Administration (Marketing)", "degree_ar": "بكالوريوس إدارة الأعمال (تسويق)", "dates": "2012 - 2016"},
+    "certs": [
+      {"name": "Google Ads Search Certification", "org": "Google", "color": "#2B6CB0", "mono": "G"},
+      {"name": "Inbound Marketing Certification", "org": "HubSpot Academy", "color": "#B4532A", "mono": "H"},
+      {"name": "Meta Certified Digital Marketing Associate", "org": "Meta", "color": "#1D4ED8", "mono": "M"},
+      {"name": "Strategic Marketing Management", "org": "Riyadh Training Institute", "color": "#44403C", "mono": "R"}
+    ],
+    "certs_ar": ["شهادة إعلانات البحث من Google", "شهادة التسويق الداخلي من HubSpot", "شهادة معتمدة في التسويق الرقمي من Meta", "إدارة التسويق الاستراتيجي - معهد الرياض للتدريب"],
+    "skills": ["Digital Marketing", "Search Engine Optimization (SEO)", "Performance Marketing"],
+    "skills_all": ["Performance Marketing", "SEO", "Google Ads", "Meta Ads", "Google Analytics", "Content Strategy", "Email Marketing", "Team Leadership"],
+    "skills_all_ar": ["التسويق بالأداء", "تحسين محركات البحث", "إعلانات Google", "إعلانات Meta", "تحليلات Google", "استراتيجية المحتوى", "التسويق عبر البريد", "قيادة الفرق"],
+    "summary_en": "Digital marketing professional with 10 years of experience in performance marketing, SEO and campaign management across retail and telecom in Saudi Arabia. Google Ads and HubSpot certified.",
+    "summary_ar": "متخصص تسويق رقمي بخبرة 10 سنوات في التسويق بالأداء وتحسين محركات البحث وإدارة الحملات في قطاعي التجزئة والاتصالات في المملكة. حاصل على شهادتي Google Ads وHubSpot."
+  },
+  "captions": {
+    "c1": ["حساب لنكد ان احترافي", "وسيرة ذاتية بنظام ATS", "لمسوّق رقمي خبرته 10 سنوات"],
+    "tag": "لنكد ان",
+    "list": ["تصميم خلفية ولوقو شخصي", "تخصيص رابط الحساب URL", "عنوان مهني بالعربي والإنجليزي", "نبذة احترافية باللغتين", "إضافة كلمات مفتاحية SEO", "-لتسهيل الظهور في البحث", "صياغة 6 خبرات بالمهام والإنجازات", "إضافة 25 مهارة في مجاله", "توثيق الشهادات والرخص والدورات"],
+    "cv_en": "السيرة الإنجليزية",
+    "ats": ["ATS سيرة ذاتية", "تستهدف وظائف التسويق الرقمي", "تركز على الحملات وتحليل الأداء"],
+    "cv_ar": "السيرة العربية"
+  }
+}
